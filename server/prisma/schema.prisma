@@ -1,0 +1,57 @@
+// Prisma schema for PokéPlanner TCG
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String       @id @default(uuid())
+  email            String       @unique
+  username         String?
+  password         String
+  resetToken       String?
+  resetTokenExpiry DateTime?
+  createdAt        DateTime     @default(now())
+  collections      Collection[]
+  teams            Team[]
+  binders          Binder[]
+}
+
+model Collection {
+  id        String   @id @default(uuid())
+  userId    String
+  cardId    String   // TCGdex card ID
+  cardName  String
+  cardImage String
+  setName   String
+  owned     Boolean  @default(false)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, cardId])
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  cards     String   @default("[]") // JSON array of card objects
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Binder {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  layout    String   @default("3x3") // 2x2, 3x3, 4x4
+  pages     String   @default("[]") // JSON array of pages
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
