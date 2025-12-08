@@ -20,7 +20,7 @@ const createTeam = async (req, res) => {
         if (!name) return res.status(400).json({ error: 'Nome é obrigatório' });
 
         const team = await prisma.team.create({
-            data: { userId: req.userId, name, cards: [] }
+            data: { userId: req.userId, name, cards: JSON.stringify([]) }
         });
         res.status(201).json(team);
     } catch (error) {
@@ -38,7 +38,7 @@ const updateTeam = async (req, res) => {
 
         const updated = await prisma.team.update({
             where: { id },
-            data: { name: name || team.name, cards: cards !== undefined ? cards : team.cards }
+            data: { name: name || team.name, cards: cards !== undefined ? JSON.stringify(cards) : team.cards }
         });
         res.json(updated);
     } catch (error) {

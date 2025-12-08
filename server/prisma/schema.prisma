@@ -9,7 +9,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model user {
   id               String       @id @default(uuid())
   email            String       @unique
   username         String?
@@ -17,12 +17,12 @@ model User {
   resetToken       String?
   resetTokenExpiry DateTime?
   createdAt        DateTime     @default(now())
-  collections      Collection[]
-  teams            Team[]
-  binders          Binder[]
+  collections      collection[]
+  teams            team[]
+  binders          binder[]
 }
 
-model Collection {
+model collection {
   id        String   @id @default(uuid())
   userId    String
   cardId    String   // TCGdex card ID
@@ -32,26 +32,26 @@ model Collection {
   owned     Boolean  @default(false)
   quantity  Int      @default(1)
   createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
+  user      user     @relation(fields: [userId], references: [id])
 
   @@unique([userId, cardId])
 }
 
-model Team {
+model team {
   id        String   @id @default(uuid())
   userId    String
   name      String
   cards     String   @default("[]") // JSON array of card objects
   createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
+  user      user     @relation(fields: [userId], references: [id])
 }
 
-model Binder {
+model binder {
   id        String   @id @default(uuid())
   userId    String
   name      String
   layout    String   @default("3x3") // 2x2, 3x3, 4x4
   pages     String   @default("[]") // JSON array of pages
   createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
+  user      user     @relation(fields: [userId], references: [id])
 }

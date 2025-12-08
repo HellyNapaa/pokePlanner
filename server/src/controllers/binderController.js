@@ -17,10 +17,11 @@ const getBinders = async (req, res) => {
 const createBinder = async (req, res) => {
     try {
         const { name, layout } = req.body;
+        console.log('Criando fichário:', { name, layout });
         if (!name) return res.status(400).json({ error: 'Nome é obrigatório' });
 
         const binder = await prisma.binder.create({
-            data: { userId: req.userId, name, layout: layout || '3x3', pages: [[]] }
+            data: { userId: req.userId, name, layout: layout || '3x3', pages: JSON.stringify([[]]) }
         });
         res.status(201).json(binder);
     } catch (error) {
@@ -41,7 +42,7 @@ const updateBinder = async (req, res) => {
             data: {
                 name: name || binder.name,
                 layout: layout || binder.layout,
-                pages: pages !== undefined ? pages : binder.pages
+                pages: pages !== undefined ? JSON.stringify(pages) : binder.pages
             }
         });
         res.json(updated);

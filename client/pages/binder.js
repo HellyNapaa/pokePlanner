@@ -41,6 +41,7 @@ export default function Binder() {
         if (!newName.trim()) return;
         try {
             const binder = await binderService.create(newName, newLayout);
+            console.log(newName, newLayout);
             setBinders([binder, ...binders]);
             setNewName('');
             setShowCreate(false);

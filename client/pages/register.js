@@ -11,12 +11,13 @@ import * as yup from 'yup';
 const registerSchema = yup.object().shape({
     username: yup.string().required('Nome de usuário é obrigatório').min(2, 'Nome deve ter no mínimo 2 caracteres'),
     email: yup.string().required('Email é obrigatório').email('Digite um email válido'),
+    confirmEmail: yup.string().required('Confirmação de email é obrigatória').oneOf([yup.ref('email')], 'Os emails não coincidem'),
     password: yup.string().required('Senha é obrigatória').min(4, 'Senha deve ter no mínimo 4 caracteres'),
     confirmPassword: yup.string().required('Confirmação de senha é obrigatória').oneOf([yup.ref('password')], 'As senhas não coincidem')
 });
 
 export default function Register() {
-    const [formData, setFormData] = useState({ username: '', email: '', password: '', confirmPassword: '' });
+    const [formData, setFormData] = useState({ username: '', email: '', confirmEmail: '', password: '', confirmPassword: '' });
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [serverError, setServerError] = useState('');
@@ -73,6 +74,12 @@ export default function Register() {
                             <label className="form-label">Email: *</label>
                             <input type="email" name="email" className={`retro-input ${errors.email ? 'input-error' : ''}`} placeholder="seu@email.com" value={formData.email} onChange={handleChange} />
                             {errors.email && <span className="error-text">{errors.email}</span>}
+                        </div>
+
+                        <div className="form-group">
+                            <label className="form-label">Email: *</label>
+                            <input type="email" name="confirmEmail" className={`retro-input ${errors.confirmEmail ? 'input-error' : ''}`} placeholder="Confirme seu email" value={formData.confirmEmail} onChange={handleChange} />
+                            {errors.confirmEmail && <span className="error-text">{errors.confirmEmail}</span>}
                         </div>
 
                         <div className="form-group">

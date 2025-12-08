@@ -103,15 +103,27 @@ export const collectionService = {
 export const teamService = {
     getAll: async () => {
         const res = await api.get('/teams');
-        return res.data;
+        // Parse cards from JSON string to array
+        return res.data.map(team => ({
+            ...team,
+            cards: typeof team.cards === 'string' ? JSON.parse(team.cards) : team.cards
+        }));
     },
     create: async (name) => {
         const res = await api.post('/teams', { name });
-        return res.data;
+        const team = res.data;
+        return {
+            ...team,
+            cards: typeof team.cards === 'string' ? JSON.parse(team.cards) : team.cards
+        };
     },
     update: async (id, data) => {
         const res = await api.put(`/teams/${id}`, data);
-        return res.data;
+        const team = res.data;
+        return {
+            ...team,
+            cards: typeof team.cards === 'string' ? JSON.parse(team.cards) : team.cards
+        };
     },
     delete: async (id) => {
         const res = await api.delete(`/teams/${id}`);
@@ -123,15 +135,27 @@ export const teamService = {
 export const binderService = {
     getAll: async () => {
         const res = await api.get('/binders');
-        return res.data;
+        // Parse pages from JSON string to array
+        return res.data.map(binder => ({
+            ...binder,
+            pages: typeof binder.pages === 'string' ? JSON.parse(binder.pages) : binder.pages
+        }));
     },
     create: async (name, layout) => {
         const res = await api.post('/binders', { name, layout });
-        return res.data;
+        const binder = res.data;
+        return {
+            ...binder,
+            pages: typeof binder.pages === 'string' ? JSON.parse(binder.pages) : binder.pages
+        };
     },
     update: async (id, data) => {
         const res = await api.put(`/binders/${id}`, data);
-        return res.data;
+        const binder = res.data;
+        return {
+            ...binder,
+            pages: typeof binder.pages === 'string' ? JSON.parse(binder.pages) : binder.pages
+        };
     },
     delete: async (id) => {
         const res = await api.delete(`/binders/${id}`);
